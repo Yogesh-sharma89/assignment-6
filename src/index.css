@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+@font-face {
+    font-family: midnight;
+    src: url(/Midnight.otf);
+}
+@font-face {
+    font-family: reckless;
+    src: url(/Reckless.woff);
+}
+@font-face {
+    font-family: midnight-semibold;
+    src: url(/midnight-semibold.otf);
+}
+@font-face {
+    font-family: midnight-medium;
+    src: url(/midnight-medium.otf);
+}
+
+
+
+@layer utilities{
+    .font-roboto{
+        font-family: "Roboto Mono", monospace;;
+    }
+    .font-figtree{
+        font-family: "Figtree", sans-serif;;
+    }
+    .font-midnight{
+        font-family: midnight;
+    }
+    .font-reckless{
+        font-family: reckless;
+    }
+    .font-midnight-semibold{
+        font-family:midnight-semibold ;
+    }
+    .font-midnight-medium{
+        font-family:midnight-medium ;
+    }
+    .scroll-feature{
+        scroll-timeline-name: --mySectionTimeline;
+       scroll-timeline-axis: block;
+    }
+    .animation{
+        animation: upDown ease-in-out both;
+        animation-timeline: --mySectionTimeline;
+    }
+    .scrollbar-none{
+        scrollbar-width: none;
+        scroll-behavior: smooth;
+    }
+    .scrollbar-none::-webkit-scrollbar{
+        display: none;
+    }
+    .img-floating{
+        animation: floating 5s ease-in-out infinite;
+    }
+    .nav-link{
+        position: relative;
+        padding-bottom: 4px;
+        padding-top: 4px;
+    }
+    .nav-link::after{
+        content: "";
+        height:1.2px;
+        background-color: black;
+        position: absolute;
+        bottom:0;
+        left:0;
+        width:0%;
+        transition: all 0.3s ease-in-out 0.1s;
+    }
+    .nav-link:hover::after{
+        width:100%;
+    }
+    .bottom-link{
+        padding-bottom: 1.5px;
+        position: relative;
+        transition: all 0.3s ease-in-out 0.1s;
+    }
+    .bottom-link::after{
+        content: "";
+        height:1px;
+        background-color: white;
+        position: absolute;
+        bottom:0;
+        left:0;
+        width:0%;
+        transition: all 0.3s ease-in-out 0.1s;
+    }
+    .bottom-link:hover::after{
+        width:100%;
+    }
+    .bottom-link:hover{
+        color: white;
+    }
+}
+
+@keyframes upDown {
+  0%{
+    transform: translateY(0);
+  }100%{
+    transform: translateY(100px);
+  }
+}
+
+@keyframes floating{
+    0%{
+        transform: translateY(0);
+    }
+    50%{
+        transform:translateY(-8px) scale(1.1);
+
+    }100%{
+       transform: translateY(0); 
+    }
+}
+
+
